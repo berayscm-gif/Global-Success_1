@@ -1,3 +1,4 @@
+html_code = r"""<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -14,6 +15,7 @@
       --warn: #f59e0b;
       --warn-light: #fef3c7;
       --danger: #ef4444;
+      --danger-light: #fee2e2;
       --text: #1e293b;
       --muted: #64748b;
       --radius: 18px;
@@ -40,6 +42,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       background: var(--card);
       padding: 12px 18px;
       border-radius: var(--radius);
@@ -54,6 +57,29 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 2px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .icon-btn.muted {
+      background: var(--danger-light);
+      border-color: #fecaca;
+      color: #991b1b;
     }
 
     .stars-badge {
@@ -111,6 +137,11 @@
     .btn-soft {
       background: var(--primary-light);
       color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
     }
 
     .tabs {
@@ -347,6 +378,60 @@
       font-size: 1.05rem;
     }
 
+    /* Khu phụ huynh & Reset sao có xác nhận 2 bước */
+    .parent-bar {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .parent-toggle {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .parent-panel {
+      display: none;
+      margin-top: 10px;
+      background: var(--card);
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .parent-panel.open { display: block; }
+
+    .parent-panel p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .confirm-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--danger-light);
+      border-radius: 12px;
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .confirm-box.open { display: block; }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -370,22 +455,40 @@
   <div class="container">
     <header>
       <div class="brand">🎮 Global Success 1</div>
-      <div class="stars-badge">⭐ <span id="starCount">0</span></div>
+      <div class="header-right">
+        <button class="icon-btn" id="muteBtn" type="button" title="Bật/tắt âm hiệu ứng">🔊 SFX</button>
+        <div class="stars-badge">⭐ <span id="starCount">0</span></div>
+      </div>
     </header>
 
     <div class="controls">
       <select id="unitSelect" aria-label="Chọn Unit"></select>
-      <button class="btn btn-soft" id="resetBtn" title="Chơi lại bài này">🔄 Chơi lại</button>
+      <button class="btn btn-soft" id="resetBtn" type="button" title="Làm mới ván chơi hiện tại">🔄 Chơi lại</button>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="spy">1. I Spy</button>
-      <button class="tab-btn" data-tab="odd">2. Odd One Out</button>
-      <button class="tab-btn" data-tab="roll">3. Roll & Say</button>
-      <button class="tab-btn" data-tab="maze">4. Word Maze</button>
+      <button class="tab-btn active" data-tab="spy" type="button">1. I Spy</button>
+      <button class="tab-btn" data-tab="odd" type="button">2. Odd One Out</button>
+      <button class="tab-btn" data-tab="roll" type="button">3. Roll & Say</button>
+      <button class="tab-btn" data-tab="maze" type="button">4. Word Maze</button>
     </div>
 
     <main class="game-card" id="gameArea"></main>
+
+    <div class="parent-bar">
+      <button class="parent-toggle" id="parentToggle" type="button">⚙️ Dành cho phụ huynh (Reset sao)</button>
+      <div class="parent-panel" id="parentPanel">
+        <p>Nút <b>Chơi lại</b> chỉ làm mới ván hiện tại và giữ nguyên số sao. Để xóa toàn bộ sao về <b>0</b>, bấm nút bên dưới:</p>
+        <button class="btn btn-soft" id="askResetStarsBtn" type="button" style="color:#b91c1c;background:#fee2e2;">🗑️ Reset sao về 0</button>
+        <div class="confirm-box" id="confirmResetBox">
+          <div>Bạn chắc chắn muốn đưa tổng sao về 0 và xóa dữ liệu đã lưu (gs1_stars)?</div>
+          <div class="confirm-actions">
+            <button class="btn btn-danger" id="confirmResetStarsBtn" type="button">Xác nhận xóa về 0</button>
+            <button class="btn btn-soft" id="cancelResetStarsBtn" type="button">Hủy</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -417,25 +520,112 @@
       { id: 13, title: "Unit 13: In the school canteen", letter: "N", sentence: "She has {w}.",
         words: [{w:"noodles",e:"🍜"},{w:"nut",e:"🥜"},{w:"nose",e:"👃"},{w:"nest",e:"🪺"},{w:"net",e:"🥅"},{w:"notebook",e:"📓"}] },
       { id: 14, title: "Unit 14: In the toy shop", letter: "T", sentence: "I have a {w}.",
-        words: [{w:"teddy bear",e:"🧸"},{w:"tiger",e:"🐯"},{w:"top",e:"Spin"},{w:"turtle",e:"🐢"},{w:"train",e:"🚂"},{w:"tree",e:"🌳"}] },
+        words: [{w:"teddy bear",e:"🧸"},{w:"tiger",e:"🐯"},{w:"top",e:"🪀"},{w:"turtle",e:"🐢"},{w:"train",e:"🚂"},{w:"tree",e:"🌳"}] },
       { id: 15, title: "Unit 15: At the football match", letter: "F", sentence: "Look at the {w}.",
         words: [{w:"football",e:"⚽"},{w:"face",e:"😊"},{w:"father",e:"👨"},{w:"fish",e:"🐟"},{w:"flower",e:"🌸"},{w:"fox",e:"🦊"}] },
       { id: 16, title: "Unit 16: At home", letter: "W", sentence: "This is a {w}.",
         words: [{w:"window",e:"🪟"},{w:"water",e:"💧"},{w:"washing",e:"🧺"},{w:"watch",e:"⌚"},{w:"whale",e:"🐋"},{w:"wolf",e:"🐺"}] }
     ];
 
-    // Sửa emoji cho Unit 14 "top"
-    UNITS[13].words[2].e = "🪀";
-
     let currentUnitIndex = 0;
     let currentTab = "spy";
     let stars = Number(localStorage.getItem("gs1_stars") || 0);
+    let sfxMuted = localStorage.getItem("gs1_sfx_muted") === "1";
+    let audioCtx = null;
+    let speechTimer = null;
 
     const starEl = document.getElementById("starCount");
+    const muteBtn = document.getElementById("muteBtn");
     const unitSelect = document.getElementById("unitSelect");
     const gameArea = document.getElementById("gameArea");
 
+    const parentToggle = document.getElementById("parentToggle");
+    const parentPanel = document.getElementById("parentPanel");
+    const askResetStarsBtn = document.getElementById("askResetStarsBtn");
+    const confirmResetBox = document.getElementById("confirmResetBox");
+    const confirmResetStarsBtn = document.getElementById("confirmResetStarsBtn");
+    const cancelResetStarsBtn = document.getElementById("cancelResetStarsBtn");
+
     starEl.textContent = stars;
+
+    function updateMuteUI() {
+      muteBtn.textContent = sfxMuted ? "🔇 SFX" : "🔊 SFX";
+      muteBtn.classList.toggle("muted", sfxMuted);
+    }
+    updateMuteUI();
+
+    muteBtn.onclick = () => {
+      sfxMuted = !sfxMuted;
+      localStorage.setItem("gs1_sfx_muted", sfxMuted ? "1" : "0");
+      updateMuteUI();
+      if (!sfxMuted) playSfx("correct");
+    };
+
+    parentToggle.onclick = () => {
+      parentPanel.classList.toggle("open");
+      confirmResetBox.classList.remove("open");
+    };
+
+    askResetStarsBtn.onclick = () => {
+      confirmResetBox.classList.add("open");
+    };
+
+    cancelResetStarsBtn.onclick = () => {
+      confirmResetBox.classList.remove("open");
+    };
+
+    confirmResetStarsBtn.onclick = () => {
+      stars = 0;
+      localStorage.removeItem("gs1_stars");
+      starEl.textContent = "0";
+      confirmResetBox.classList.remove("open");
+      parentPanel.classList.remove("open");
+      playSfx("correct");
+    };
+
+    function getAudioCtx() {
+      if (sfxMuted) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = "triangle", gainPeak = 0.16) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (sfxMuted) return;
+      if (kind === "correct") {
+        playTone(523.25, 0.0, 0.12, "triangle", 0.15);
+        playTone(659.25, 0.09, 0.16, "triangle", 0.15);
+      } else if (kind === "wrong") {
+        playTone(240, 0.0, 0.13, "sine", 0.13);
+        playTone(195, 0.10, 0.16, "sine", 0.12);
+      } else if (kind === "win") {
+        playTone(523.25, 0.0, 0.11, "triangle", 0.15);
+        playTone(659.25, 0.10, 0.11, "triangle", 0.15);
+        playTone(783.99, 0.20, 0.13, "triangle", 0.16);
+        playTone(1046.5, 0.31, 0.26, "triangle", 0.17);
+      }
+    }
 
     UNITS.forEach((u, i) => {
       const opt = document.createElement("option");
@@ -450,13 +640,16 @@
       localStorage.setItem("gs1_stars", String(stars));
     }
 
-    function speak(text) {
+    function speak(text, delayMs = 0) {
       if (!("speechSynthesis" in window)) return;
+      if (speechTimer) clearTimeout(speechTimer);
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = 0.9;
-      window.speechSynthesis.speak(utter);
+      speechTimer = setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      }, delayMs);
     }
 
     function shuffle(arr) {
@@ -487,12 +680,12 @@
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <span>Tìm <b>${left}</b> từ bắt đầu bằng chữ <b>${u.letter}</b>!</span>
-          <button class="speak-btn" id="spySpeak" title="Nghe gợi ý">🔊</button>
+          <button class="speak-btn" id="spySpeak" type="button" title="Nghe gợi ý">🔊</button>
         </div>
         <div class="spy-grid" id="spyGrid"></div>
         <div class="message" id="msg"></div>
         <div class="footer-actions">
-          <button class="btn btn-primary" id="nextBtn" style="display:none;">Chơi ván mới ▶</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" style="display:none;">Chơi ván mới ▶</button>
         </div>
       `;
 
@@ -507,21 +700,26 @@
         cell.innerHTML = `<span class="emoji">${item.e}</span><span class="label">${item.w}</span>`;
         cell.onclick = () => {
           if (cell.classList.contains("found")) return;
-          speak(item.w);
           if (isTarget) {
             cell.classList.add("found");
             left--;
             if (left === 0) {
+              playSfx("win");
               addStar(1);
               msg.textContent = "🎉 Tuyệt vời! Bé tìm đủ rồi (+1 ⭐)";
               document.getElementById("nextBtn").style.display = "inline-block";
+              speak(item.w, 420);
             } else {
+              playSfx("correct");
               msg.textContent = `Đúng rồi! Còn ${left} từ nữa.`;
+              speak(item.w, 260);
             }
           } else {
+            playSfx("wrong");
             cell.classList.add("shake");
             setTimeout(() => cell.classList.remove("shake"), 300);
             msg.textContent = `Chưa đúng rồi, thử tìm chữ ${u.letter} nhé!`;
+            speak(item.w, 260);
           }
         };
         grid.appendChild(cell);
@@ -541,12 +739,12 @@
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <span>Chọn 1 bạn <b>khác âm đầu</b>!</span>
-          <button class="speak-btn" id="oddSpeak" title="Nghe cả 4 từ">🔊</button>
+          <button class="speak-btn" id="oddSpeak" type="button" title="Nghe cả 4 từ">🔊</button>
         </div>
         <div class="odd-grid" id="oddGrid"></div>
         <div class="message" id="msg"></div>
         <div class="footer-actions">
-          <button class="btn btn-primary" id="nextBtn" style="display:none;">Câu tiếp theo ▶</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" style="display:none;">Câu tiếp theo ▶</button>
         </div>
       `;
 
@@ -561,18 +759,21 @@
         card.innerHTML = `<span class="emoji">${item.e}</span><span class="word">${highlightLetter(item.w, u.letter)}</span>`;
         card.onclick = () => {
           if (solved) return;
-          speak(item.w);
           if (isOdd) {
             solved = true;
+            playSfx("win");
             addStar(1);
             card.classList.add("correct");
             [...grid.children].forEach(c => { if (c !== card) c.classList.add("faded"); });
             msg.textContent = `🎉 Giỏi lắm! "${item.w}" khác âm ${u.letter} (+1 ⭐)`;
             document.getElementById("nextBtn").style.display = "inline-block";
+            speak(item.w, 420);
           } else {
+            playSfx("wrong");
             card.classList.add("shake");
             setTimeout(() => card.classList.remove("shake"), 300);
             msg.textContent = `"${item.w}" bắt đầu bằng chữ ${u.letter}. Thử thẻ khác nhé!`;
+            speak(item.w, 260);
           }
         };
         grid.appendChild(card);
@@ -592,12 +793,12 @@
         </div>
         <div class="roll-area">
           <div class="dice" id="dice">🎲</div>
-          <button class="btn btn-primary" id="rollBtn">Tung xúc xắc</button>
+          <button class="btn btn-primary" id="rollBtn" type="button">Tung xúc xắc</button>
           <div class="sentence-box" id="sentenceBox">
             <span id="sentenceText">${u.sentence.replace("{w}", "______")}</span>
-            <button class="speak-btn" id="saySpeak" title="Nghe đọc mẫu" style="width:38px;height:38px;font-size:1rem;">🔊</button>
+            <button class="speak-btn" id="saySpeak" type="button" title="Nghe đọc mẫu" style="width:38px;height:38px;font-size:1rem;">🔊</button>
           </div>
-          <button class="btn btn-success" id="saidBtn" style="display:none;">Bé đã đọc to! ⭐</button>
+          <button class="btn btn-success" id="saidBtn" type="button" style="display:none;">Bé đã đọc to! ⭐</button>
           <div class="word-chips" id="chips"></div>
           <div class="message" id="msg"></div>
         </div>
@@ -618,6 +819,7 @@
       });
 
       function doRoll() {
+        getAudioCtx();
         dice.classList.remove("rolling");
         void dice.offsetWidth;
         dice.classList.add("rolling");
@@ -631,7 +833,8 @@
           const full = u.sentence.replace("{w}", picked.w);
           sentenceText.textContent = full;
           saidBtn.style.display = "inline-block";
-          speak(full);
+          playSfx("correct");
+          speak(full, 240);
         }, 420);
       }
 
@@ -641,6 +844,7 @@
         if (picked) speak(u.sentence.replace("{w}", picked.w));
       };
       saidBtn.onclick = () => {
+        playSfx("win");
         addStar(1);
         msg.textContent = "🎉 Tuyệt vời! Thưởng cho bé 1 ngôi sao (+1 ⭐)";
         saidBtn.style.display = "none";
@@ -650,7 +854,6 @@
     /* 4. Word Maze (4x4 đơn giản, dễ bấm) */
     function renderMaze() {
       const u = UNITS[currentUnitIndex];
-      // Đường đi cố định nhưng dễ nhớ, ngẫu nhiên 1 trong 2 mẫu 4x4
       const paths = [
         [0, 1, 5, 6, 10, 11, 15],
         [0, 4, 5, 9, 13, 14, 15]
@@ -676,7 +879,7 @@
         <div class="maze-grid" id="mazeGrid"></div>
         <div class="message" id="msg"></div>
         <div class="footer-actions">
-          <button class="btn btn-primary" id="nextBtn" style="display:none;">Chơi mê cung mới ▶</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" style="display:none;">Chơi mê cung mới ▶</button>
         </div>
       `;
 
@@ -699,21 +902,26 @@
           cell.onclick = () => {
             if (currentStep >= path.length - 1) return;
             const nextIdx = path[currentStep + 1];
-            speak(item.w);
             if (idx === nextIdx) {
               currentStep++;
               draw();
               if (currentStep === path.length - 1) {
+                playSfx("win");
                 addStar(2);
                 msg.textContent = "🎉 Về đích rồi! Bé nhận được (+2 ⭐)";
                 document.getElementById("nextBtn").style.display = "inline-block";
+                speak(item.w, 420);
               } else {
+                playSfx("correct");
                 msg.textContent = `Đúng đường rồi! Tiếp theo chọn ô cạnh "${item.w}"`;
+                speak(item.w, 240);
               }
             } else if (!isVisited) {
+              playSfx("wrong");
               cell.classList.add("wrong", "shake");
               setTimeout(() => cell.classList.remove("wrong", "shake"), 350);
               msg.textContent = `Chọn ô liền kề bắt đầu bằng chữ ${u.letter} nhé!`;
+              speak(item.w, 240);
             }
           };
           grid.appendChild(cell);
@@ -750,10 +958,9 @@
     render();
   </script>
 </body>
-</html>
-"""
+</html>"""
 
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
+with open("index-v3.html", "w", encoding="utf-8") as f:
+    f.write(html_code.strip() + "\n")
 
-print("Generated index.html successfully.")
+print("Saved clean index-v3.html, length:", len(html_code))
