@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Success 1 – 5-Part Journey</title>
+  <title>Global Success 1 – Core & Expanded Bonus Journey</title>
   <style>
     :root {
       --bg: #f4f8ff;
       --card: #ffffff;
       --primary: #2563eb;
       --primary-light: #dbeafe;
+      --bonus: #7c3aed;
+      --bonus-light: #ede9fe;
       --success: #16a34a;
       --success-light: #dcfce7;
       --warn: #f59e0b;
@@ -33,7 +35,7 @@
       min-height: 100vh;
     }
 
-    .container { max-width: 760px; margin: 0 auto; }
+    .container { max-width: 780px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -45,6 +47,7 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -64,7 +67,7 @@
       border: 2px solid #e2e8f0;
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -81,10 +84,30 @@
       font-weight: 800;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary);
+      flex-wrap: wrap;
+    }
+
+    .mode-banner.bonus {
+      background: var(--bonus-light);
+      color: var(--bonus);
     }
 
     .controls {
@@ -96,7 +119,7 @@
 
     select, .btn {
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       border: none;
       border-radius: 14px;
@@ -118,6 +141,7 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+    .btn-bonus { background: var(--bonus); color: #fff; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-soft { background: var(--primary-light); color: var(--primary); }
     .btn-danger { background: var(--danger); color: #fff; }
@@ -135,7 +159,7 @@
       border: 2px solid #e2e8f0;
       padding: 9px 6px;
       border-radius: 13px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: var(--shadow);
@@ -143,7 +167,8 @@
     }
 
     .step-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .step-btn.done:not(.active) { background: var(--success-light); color: #166534; border-color: #86efac; }
+    .step-btn.bonus-active { background: var(--bonus); color: #fff; border-color: var(--bonus); }
+    .step-btn.done:not(.active):not(.bonus-active) { background: var(--success-light); color: #166534; border-color: #86efac; }
 
     .game-card {
       background: var(--card);
@@ -164,29 +189,31 @@
       border-radius: 14px;
       padding: 12px 16px;
       margin-bottom: 16px;
-      font-size: 1.03rem;
+      font-size: 1.01rem;
       font-weight: 700;
     }
 
-    .prompt-meta { display: flex; align-items: center; gap: 8px; }
+    .prompt-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill {
       background: var(--primary-light);
       color: var(--primary);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
     }
+
+    .pill.bonus { background: var(--bonus-light); color: var(--bonus); }
 
     .speak-btn {
       background: var(--primary-light);
       color: var(--primary);
       border: none;
       border-radius: 999px;
-      height: 40px;
+      height: 38px;
       padding: 0 13px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -208,7 +235,7 @@
       user-select: none;
     }
     .spy-cell .emoji { font-size: 2.2rem; display: block; margin-bottom: 4px; }
-    .spy-cell .label { font-size: 0.98rem; font-weight: 700; }
+    .spy-cell .label { font-size: 0.96rem; font-weight: 700; }
     .spy-cell.hidden-word .label { visibility: hidden; }
     .spy-cell.found { background: var(--success-light); border-color: var(--success); }
     .spy-cell.found .label { visibility: visible; }
@@ -225,7 +252,7 @@
       user-select: none;
     }
     .odd-card .emoji { font-size: 2.6rem; display: block; margin-bottom: 6px; }
-    .odd-card .word { font-size: 1.3rem; font-weight: 800; }
+    .odd-card .word { font-size: 1.25rem; font-weight: 800; }
     .odd-card .word .hl { color: var(--primary); }
     .odd-card.blind .word { visibility: hidden; }
     .odd-card.correct { background: var(--success-light); border-color: var(--success); }
@@ -258,12 +285,12 @@
     .sentence-box {
       background: var(--primary-light); color: #1e3a8a;
       padding: 14px 16px; border-radius: 16px;
-      font-size: 1.3rem; font-weight: 800; margin: 12px 0;
+      font-size: 1.28rem; font-weight: 800; margin: 12px 0;
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
     }
 
     .word-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; text-align: left; }
-    .chip { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 12px; font-weight: 700; display: flex; gap: 8px; }
+    .chip { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 12px; font-weight: 700; display: flex; gap: 8px; align-items: center; font-size: 0.92rem; }
     .chip.active { border-color: var(--primary); background: var(--primary-light); }
 
     /* Part 4: Word Maze */
@@ -272,62 +299,90 @@
       background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 14px;
       padding: 10px 4px; text-align: center; cursor: pointer; user-select: none;
       min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.9rem;
+      font-weight: 800; font-size: 0.88rem;
     }
     .maze-cell .emoji { font-size: 1.4rem; }
     .maze-cell.visited { background: var(--success-light); border-color: var(--success); }
     .maze-cell.current { background: var(--primary-light); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); }
     .maze-cell.wrong { background: var(--warn-light); border-color: var(--warn); }
 
-    /* Part 5: Build & Trace */
+    /* Part 5: Trace & Build */
+    .trace-box {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #e2e8f0;
+      text-align: center;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 136px;
+      margin: 10px auto;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .trace-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: rgba(37, 99, 235, 0.14);
+      pointer-events: none;
+      user-select: none;
+    }
+    .trace-guide.hidden { display: none; }
+    canvas { position: relative; width: 100%; height: 100%; touch-action: none; display: block; }
+
+    .canvas-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     .build-stage { text-align: center; }
     .target-word-box {
       display: inline-flex; align-items: center; gap: 12px;
       background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
-      padding: 12px 20px; font-size: 1.6rem; font-weight: 900; margin-bottom: 12px;
+      padding: 10px 18px; font-size: 1.5rem; font-weight: 900; margin-bottom: 12px;
     }
-    .slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .slots { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .slot {
-      width: 48px; height: 54px; border-radius: 12px; border: 3px dashed #94a3b8;
+      width: 44px; height: 50px; border-radius: 12px; border: 3px dashed #94a3b8;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; font-weight: 900; background: #fff;
+      font-size: 1.4rem; font-weight: 900; background: #fff;
     }
     .slot.filled { border-style: solid; border-color: var(--success); background: var(--success-light); color: #166534; }
-    .letter-bank { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .slot-space { width: 18px; height: 50px; }
+
+    .letter-bank { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .letter-tile {
-      min-width: 48px; height: 50px; padding: 0 12px; border-radius: 12px;
+      min-width: 46px; height: 48px; padding: 0 12px; border-radius: 12px;
       border: 2px solid #cbd5e1; background: var(--primary-light); color: #1e3a8a;
-      font-size: 1.3rem; font-weight: 900; cursor: pointer;
+      font-size: 1.25rem; font-weight: 900; cursor: pointer;
     }
     .letter-tile:disabled { opacity: 0.35; cursor: default; }
 
-    .trace-box {
-      margin-top: 14px; padding-top: 14px; border-top: 2px dashed #e2e8f0;
-      text-align: center;
-    }
-    .canvas-wrap {
-      position: relative; width: 100%; max-width: 420px; height: 130px;
-      margin: 10px auto; border: 3px solid #cbd5e1; border-radius: 16px; background: #fff; overflow: hidden;
-    }
-    .trace-guide {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 3.4rem; font-weight: 900; letter-spacing: 8px; color: rgba(37, 99, 235, 0.14);
-      pointer-events: none; user-select: none;
-    }
-    canvas { position: relative; width: 100%; height: 100%; touch-action: none; display: block; }
-
     /* Celebration screen */
-    .celebration { text-align: center; padding: 20px 10px; }
+    .celebration { text-align: center; padding: 18px 10px; }
     .celebration .trophy { font-size: 4rem; }
     .celebration .unit-stars {
       display: inline-block; background: var(--warn-light); color: #b45309;
-      font-size: 1.6rem; font-weight: 900; padding: 10px 24px; border-radius: 999px; margin: 12px 0;
+      font-size: 1.45rem; font-weight: 900; padding: 10px 22px; border-radius: 999px; margin: 10px 0;
     }
-    .parts-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 20px; }
-    .summary-chip { background: var(--success-light); color: #166534; padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; }
+    .parts-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 18px; }
+    .summary-chip { background: var(--success-light); color: #166534; padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; }
 
-    .footer-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .message { text-align: center; font-weight: 800; color: var(--success); margin-top: 12px; min-height: 24px; }
+    .footer-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .message { text-align: center; font-weight: 800; color: var(--success); margin-top: 10px; min-height: 24px; }
 
     /* Parent panel */
     .parent-bar { margin-top: 14px; text-align: center; }
@@ -358,6 +413,11 @@
       </div>
     </header>
 
+    <div class="mode-banner" id="modeBanner">
+      <span id="modeText">📘 Chế độ Chính: Từ cốt lõi SGK</span>
+      <button class="icon-btn" id="switchModeBtn" type="button">🌟 Mở rộng từ vựng</button>
+    </div>
+
     <div class="controls">
       <select id="unitSelect" aria-label="Chọn Unit"></select>
       <button class="btn btn-soft" id="resetPartBtn" type="button">🔄 Chơi lại phần này</button>
@@ -368,20 +428,20 @@
       <button class="step-btn" data-part="1" type="button">2. Khác âm</button>
       <button class="step-btn" data-part="2" type="button">3. Nói câu</button>
       <button class="step-btn" data-part="3" type="button">4. Mê cung</button>
-      <button class="step-btn" data-part="4" type="button">5. Ghép & Viết</button>
+      <button class="step-btn" data-part="4" type="button">5. Viết & Ghép</button>
     </div>
 
     <main class="game-card" id="gameArea"></main>
 
     <div class="parent-bar">
-      <button class="parent-toggle" id="parentToggle" type="button">⚙️ Dành cho phụ huynh (Reset sao)</button>
+      <button class="parent-toggle" id="parentToggle" type="button">⚙️ Dành cho phụ huynh (Reset tiến độ & sao)</button>
       <div class="parent-panel" id="parentPanel">
-        <p style="margin:0 0 10px;color:var(--muted);font-size:0.92rem;">Nút <b>Chơi lại phần này</b> chỉ làm mới phần hiện tại và giữ sao. Xóa toàn bộ sao tích lũy bên dưới:</p>
-        <button class="btn btn-soft" id="askResetStarsBtn" type="button" style="color:#b91c1c;background:#fee2e2;">🗑️ Reset sao về 0</button>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:0.9rem;">Lưu ý: Chế độ Mở rộng luôn sẵn sàng cho tất cả 16 Unit và chứa tối đa từ vựng theo chữ cái đầu. Tiến độ từng Unit và sao được lưu riêng trong trình duyệt.</p>
+        <button class="btn btn-soft" id="askResetStarsBtn" type="button" style="color:#b91c1c;background:#fee2e2;">🗑️ Reset toàn bộ sao & tiến độ</button>
         <div class="confirm-box" id="confirmResetBox">
-          <div>Đưa tổng sao tích lũy về 0 và xóa <b>gs1_stars</b>?</div>
+          <div>Xóa toàn bộ sao và tiến độ đã lưu về 0?</div>
           <div class="footer-actions" style="margin-top:10px;">
-            <button class="btn btn-danger" id="confirmResetStarsBtn" type="button">Xác nhận xóa về 0</button>
+            <button class="btn btn-danger" id="confirmResetStarsBtn" type="button">Xác nhận xóa</button>
             <button class="btn btn-soft" id="cancelResetStarsBtn" type="button">Hủy</button>
           </div>
         </div>
@@ -390,62 +450,355 @@
   </div>
 
   <script>
+    // Tất cả câu mẫu đều viết đầy đủ, không viết tắt (It is, That is, There is, She is, He is...).
+    // Chế độ Mở rộng (bonusWords) được mở rộng tối đa cho toàn bộ 16 Unit (không giới hạn 2 từ).
     const UNITS = [
-      { id: 1, title: "Unit 1: In the school playground", letter: "B", sentence: "It's a {w}.", traceWord: "ball",
-        words: [{w:"ball",e:"⚽"},{w:"book",e:"📘"},{w:"bag",e:"🎒"},{w:"bike",e:"🚲"},{w:"boy",e:"👦"},{w:"bus",e:"🚌"}] },
-      { id: 2, title: "Unit 2: In the dining room", letter: "C", sentence: "I have a {w}.", traceWord: "cat",
-        words: [{w:"cat",e:"🐱"},{w:"car",e:"🚗"},{w:"cake",e:"🎂"},{w:"cup",e:"☕"},{w:"cow",e:"🐮"},{w:"cap",e:"🧢"}] },
-      { id: 3, title: "Unit 3: At the street market", letter: "A", sentence: "This is an {w}.", traceWord: "ant",
-        words: [{w:"apple",e:"🍎"},{w:"ant",e:"🐜"},{w:"arm",e:"💪"},{w:"ax",e:"🪓"},{w:"alligator",e:"🐊"},{w:"arrow",e:"➡️"}] },
-      { id: 4, title: "Unit 4: In the bedroom", letter: "D", sentence: "This is a {w}.", traceWord: "dog",
-        words: [{w:"dog",e:"🐶"},{w:"duck",e:"🦆"},{w:"desk",e:"🪑"},{w:"door",e:"🚪"},{w:"doll",e:"🪆"},{w:"drum",e:"🥁"}] },
-      { id: 5, title: "Unit 5: At the fish and chip shop", letter: "I", sentence: "I like {w}.", traceWord: "ink",
-        words: [{w:"ice cream",e:"🍦"},{w:"ink",e:"🖋️"},{w:"igloo",e:"🧊"},{w:"insect",e:"🐞"},{w:"island",e:"🏝️"},{w:"iron",e:"♨️"}] },
-      { id: 6, title: "Unit 6: On the farm", letter: "E", sentence: "It's an {w}.", traceWord: "egg",
-        words: [{w:"egg",e:"🥚"},{w:"elephant",e:"🐘"},{w:"elbow",e:"💪"},{w:"envelope",e:"✉️"},{w:"ear",e:"👂"},{w:"eraser",e:"🧽"}] },
-      { id: 7, title: "Unit 7: In the garden", letter: "G", sentence: "There's a {w}.", traceWord: "goat",
-        words: [{w:"garden",e:"🏡"},{w:"girl",e:"👧"},{w:"goat",e:"🐐"},{w:"gate",e:"🚪"},{w:"gift",e:"🎁"},{w:"grape",e:"🍇"}] },
-      { id: 8, title: "Unit 8: In the park", letter: "H", sentence: "Look at my {w}.", traceWord: "hat",
-        words: [{w:"hair",e:"💇"},{w:"hand",e:"✋"},{w:"head",e:"🗣️"},{w:"horse",e:"🐴"},{w:"hat",e:"🎩"},{w:"house",e:"🏠"}] },
-      { id: 9, title: "Unit 9: In the shop", letter: "O", sentence: "I want an {w}.", traceWord: "owl",
-        words: [{w:"orange",e:"🍊"},{w:"octopus",e:"🐙"},{w:"onion",e:"🧅"},{w:"owl",e:"🦉"},{w:"ox",e:"🐂"},{w:"olive",e:"🫒"}] },
-      { id: 10, title: "Unit 10: At the zoo", letter: "M", sentence: "That's a {w}.", traceWord: "map",
-        words: [{w:"monkey",e:"🐒"},{w:"mouse",e:"🐭"},{w:"mango",e:"🥭"},{w:"milk",e:"🥛"},{w:"moon",e:"🌙"},{w:"map",e:"🗺️"}] },
-      { id: 11, title: "Unit 11: At the bus stop", letter: "U", sentence: "It's a {w}.", traceWord: "up",
-        words: [{w:"umbrella",e:"☂️"},{w:"up",e:"⬆️"},{w:"under",e:"⬇️"},{w:"unicorn",e:"🦄"},{w:"uncle",e:"👨"},{w:"urn",e:"🏺"}] },
-      { id: 12, title: "Unit 12: At the lake", letter: "L", sentence: "I see a {w}.", traceWord: "lake",
-        words: [{w:"lake",e:"🏞️"},{w:"leaf",e:"🍃"},{w:"lemon",e:"🍋"},{w:"lion",e:"🦁"},{w:"lamp",e:"💡"},{w:"lock",e:"🔒"}] },
-      { id: 13, title: "Unit 13: In the school canteen", letter: "N", sentence: "She has {w}.", traceWord: "nut",
-        words: [{w:"noodles",e:"🍜"},{w:"nut",e:"🥜"},{w:"nose",e:"👃"},{w:"nest",e:"🪺"},{w:"net",e:"🥅"},{w:"notebook",e:"📓"}] },
-      { id: 14, title: "Unit 14: In the toy shop", letter: "T", sentence: "I have a {w}.", traceWord: "top",
-        words: [{w:"teddy bear",e:"🧸"},{w:"tiger",e:"🐯"},{w:"top",e:"🪀"},{w:"turtle",e:"🐢"},{w:"train",e:"🚂"},{w:"tree",e:"🌳"}] },
-      { id: 15, title: "Unit 15: At the football match", letter: "F", sentence: "Look at the {w}.", traceWord: "fox",
-        words: [{w:"football",e:"⚽"},{w:"face",e:"😊"},{w:"father",e:"👨"},{w:"fish",e:"🐟"},{w:"flower",e:"🌸"},{w:"fox",e:"🦊"}] },
-      { id: 16, title: "Unit 16: At home", letter: "W", sentence: "This is a {w}.", traceWord: "wolf",
-        words: [{w:"window",e:"🪟"},{w:"water",e:"💧"},{w:"washing",e:"🧺"},{w:"watch",e:"⌚"},{w:"whale",e:"🐋"},{w:"wolf",e:"🐺"}] }
+      { id: 1, title: "Unit 1: In the school playground", letter: "B", sentence: "It is {w}.",
+        coreWords: [
+          {w:"ball", e:"⚽", s:"It is a ball."},
+          {w:"book", e:"📘", s:"It is a book."},
+          {w:"bag",  e:"🎒", s:"It is a bag."},
+          {w:"bike", e:"🚲", s:"It is a bike."}
+        ],
+        bonusWords: [
+          {w:"boy",       e:"👦", s:"He is a boy."},
+          {w:"bus",       e:"🚌", s:"It is a bus."},
+          {w:"bird",      e:"🐦", s:"It is a bird."},
+          {w:"banana",    e:"🍌", s:"It is a banana."},
+          {w:"bear",      e:"🐻", s:"It is a bear."},
+          {w:"bed",       e:"🛏️", s:"It is a bed."},
+          {w:"boat",      e:"⛵", s:"It is a boat."},
+          {w:"butterfly", e:"🦋", s:"It is a butterfly."}
+        ]
+      },
+      { id: 2, title: "Unit 2: In the dining room", letter: "C", sentence: "I have {w}.",
+        coreWords: [
+          {w:"cat",  e:"🐱", s:"I have a cat."},
+          {w:"car",  e:"🚗", s:"I have a car."},
+          {w:"cake", e:"🎂", s:"I have a cake."},
+          {w:"cup",  e:"☕", s:"I have a cup."}
+        ],
+        bonusWords: [
+          {w:"cow",    e:"🐮", s:"I see a cow."},
+          {w:"cap",    e:"🧢", s:"I have a cap."},
+          {w:"candy",  e:"🍬", s:"I like candy."},
+          {w:"carrot", e:"🥕", s:"I eat a carrot."},
+          {w:"cloud",  e:"☁️", s:"I see a cloud."},
+          {w:"cookie", e:"🍪", s:"I have a cookie."},
+          {w:"clock",  e:"⏰", s:"It is a clock."},
+          {w:"crown",  e:"👑", s:"It is a crown."}
+        ]
+      },
+      { id: 3, title: "Unit 3: At the street market", letter: "A", sentence: "This is {w}.",
+        coreWords: [
+          {w:"apple", e:"🍎", s:"This is an apple."},
+          {w:"ant",   e:"🐜", s:"This is an ant."},
+          {w:"arm",   e:"💪", s:"This is my arm."}
+        ],
+        bonusWords: [
+          {w:"arrow",     e:"➡️", s:"This is an arrow."},
+          {w:"ax",        e:"🪓", s:"This is an ax."},
+          {w:"alligator", e:"🐊", s:"This is an alligator."},
+          {w:"airplane",  e:"✈️", s:"It is an airplane."},
+          {w:"astronaut", e:"👨‍🚀", s:"He is an astronaut."},
+          {w:"avocado",   e:"🥑", s:"This is an avocado."},
+          {w:"angel",     e:"👼", s:"This is an angel."},
+          {w:"anchor",    e:"⚓", s:"This is an anchor."}
+        ]
+      },
+      { id: 4, title: "Unit 4: In the bedroom", letter: "D", sentence: "This is {w}.",
+        coreWords: [
+          {w:"dog",  e:"🐶", s:"This is a dog."},
+          {w:"duck", e:"🦆", s:"This is a duck."},
+          {w:"desk", e:"🪑", s:"This is a desk."},
+          {w:"door", e:"🚪", s:"This is a door."}
+        ],
+        bonusWords: [
+          {w:"doll",     e:"🪆", s:"This is a doll."},
+          {w:"drum",     e:"🥁", s:"This is a drum."},
+          {w:"deer",     e:"🦌", s:"I see a deer."},
+          {w:"dolphin",  e:"🐬", s:"It is a dolphin."},
+          {w:"donut",    e:"🍩", s:"I like donuts."},
+          {w:"dress",    e:"👗", s:"This is a dress."},
+          {w:"diamond",  e:"💎", s:"It is a diamond."},
+          {w:"dinosaur", e:"🦕", s:"It is a dinosaur."}
+        ]
+      },
+      { id: 5, title: "Unit 5: At the fish and chip shop", letter: "I", sentence: "I like {w}.",
+        coreWords: [
+          {w:"ice cream", e:"🍦", s:"I like ice cream."},
+          {w:"ink",       e:"🖋️", s:"I see ink."},
+          {w:"insect",    e:"🐞", s:"I see an insect."}
+        ],
+        bonusWords: [
+          {w:"igloo",  e:"🧊", s:"It is an igloo."},
+          {w:"island", e:"🏝️", s:"It is an island."},
+          {w:"iron",   e:"♨️", s:"It is an iron."},
+          {w:"iguana", e:"🦎", s:"It is an iguana."},
+          {w:"ice",    e:"🧊", s:"It is cold ice."},
+          {w:"idea",   e:"💡", s:"It is a good idea."},
+          {w:"iris",   e:"🌺", s:"It is an iris."},
+          {w:"inside", e:"📥", s:"The cat is inside."}
+        ]
+      },
+      { id: 6, title: "Unit 6: On the farm", letter: "E", sentence: "It is {w}.",
+        coreWords: [
+          {w:"egg",      e:"🥚", s:"It is an egg."},
+          {w:"elephant", e:"🐘", s:"It is an elephant."},
+          {w:"ear",      e:"👂", s:"This is an ear."}
+        ],
+        bonusWords: [
+          {w:"elbow",    e:"💪", s:"This is an elbow."},
+          {w:"envelope", e:"✉️", s:"It is an envelope."},
+          {w:"eraser",   e:"🧽", s:"It is an eraser."},
+          {w:"eagle",    e:"🦅", s:"It is an eagle."},
+          {w:"earth",    e:"🌍", s:"This is the earth."},
+          {w:"eye",      e:"👁️", s:"This is my eye."},
+          {w:"eel",      e:"🐍", s:"It is an eel."},
+          {w:"eggplant", e:"🍆", s:"It is an eggplant."}
+        ]
+      },
+      { id: 7, title: "Unit 7: In the garden", letter: "G", sentence: "There is {w}.",
+        coreWords: [
+          {w:"garden", e:"🏡", s:"There is a garden."},
+          {w:"girl",   e:"👧", s:"There is a girl."},
+          {w:"goat",   e:"🐐", s:"There is a goat."},
+          {w:"gate",   e:"🚪", s:"There is a gate."}
+        ],
+        bonusWords: [
+          {w:"gift",    e:"🎁", s:"There is a gift."},
+          {w:"grape",   e:"🍇", s:"I like grapes."},
+          {w:"giraffe", e:"🦒", s:"It is a giraffe."},
+          {w:"glass",   e:"🥛", s:"It is a glass."},
+          {w:"glove",   e:"🧤", s:"It is a glove."},
+          {w:"gorilla", e:"🦍", s:"It is a gorilla."},
+          {w:"guitar",  e:"🎸", s:"I play the guitar."},
+          {w:"goose",   e:"🪿", s:"It is a goose."}
+        ]
+      },
+      { id: 8, title: "Unit 8: In the park", letter: "H", sentence: "Look at {w}.",
+        coreWords: [
+          {w:"hair",  e:"💇", s:"Look at my hair."},
+          {w:"hand",  e:"✋", s:"Look at my hand."},
+          {w:"head",  e:"🗣️", s:"Look at my head."},
+          {w:"horse", e:"🐴", s:"Look at the horse."}
+        ],
+        bonusWords: [
+          {w:"hat",        e:"🎩", s:"Look at my hat."},
+          {w:"house",      e:"🏠", s:"Look at the house."},
+          {w:"heart",      e:"❤️", s:"It is a red heart."},
+          {w:"helicopter", e:"🚁", s:"It is a helicopter."},
+          {w:"hippo",      e:"🦛", s:"It is a hippo."},
+          {w:"honey",      e:"🍯", s:"I like sweet honey."},
+          {w:"hammer",     e:"🔨", s:"It is a hammer."},
+          {w:"hamburger",  e:"🍔", s:"I eat a hamburger."}
+        ]
+      },
+      { id: 9, title: "Unit 9: In the shop", letter: "O", sentence: "I want {w}.",
+        coreWords: [
+          {w:"orange",  e:"🍊", s:"I want an orange."},
+          {w:"octopus", e:"🐙", s:"I see an octopus."},
+          {w:"onion",   e:"🧅", s:"I want an onion."},
+          {w:"owl",     e:"🦉", s:"I see an owl."}
+        ],
+        bonusWords: [
+          {w:"ox",      e:"🐂", s:"I see an ox."},
+          {w:"olive",   e:"🫒", s:"I want an olive."},
+          {w:"ocean",   e:"🌊", s:"Look at the ocean."},
+          {w:"ostrich", e:"🦤", s:"It is an ostrich."},
+          {w:"otter",   e:"🦦", s:"It is an otter."},
+          {w:"oven",    e:"🔥", s:"It is a hot oven."},
+          {w:"one",     e:"1️⃣", s:"This is number one."},
+          {w:"open",    e:"📖", s:"Open the book."}
+        ]
+      },
+      { id: 10, title: "Unit 10: At the zoo", letter: "M", sentence: "That is {w}.",
+        coreWords: [
+          {w:"monkey", e:"🐒", s:"That is a monkey."},
+          {w:"mouse",  e:"🐭", s:"That is a mouse."},
+          {w:"mango",  e:"🥭", s:"That is a mango."},
+          {w:"milk",   e:"🥛", s:"I like milk."}
+        ],
+        bonusWords: [
+          {w:"moon",     e:"🌙", s:"Look at the moon."},
+          {w:"map",      e:"🗺️", s:"That is a map."},
+          {w:"mirror",   e:"🪞", s:"It is a mirror."},
+          {w:"mushroom", e:"🍄", s:"It is a mushroom."},
+          {w:"music",    e:"🎵", s:"I like music."},
+          {w:"melon",    e:"🍈", s:"It is a sweet melon."},
+          {w:"magnet",   e:"🧲", s:"It is a magnet."},
+          {w:"mountain", e:"⛰️", s:"Look at the mountain."}
+        ]
+      },
+      { id: 11, title: "Unit 11: At the bus stop", letter: "U", sentence: "It is {w}.",
+        coreWords: [
+          {w:"umbrella", e:"☂️", s:"It is an umbrella."},
+          {w:"up",       e:"⬆️", s:"Look up."},
+          {w:"under",    e:"⬇️", s:"It is under the table."}
+        ],
+        bonusWords: [
+          {w:"unicorn",  e:"🦄", s:"It is a unicorn."},
+          {w:"uncle",    e:"👨", s:"He is my uncle."},
+          {w:"urn",      e:"🏺", s:"It is an urn."},
+          {w:"uniform",  e:"🥋", s:"This is a uniform."},
+          {w:"utensil",  e:"🍴", s:"It is a utensil."},
+          {w:"upstairs", e:"🪜", s:"Go upstairs."},
+          {w:"ufo",      e:"🛸", s:"It is a flying saucer."},
+          {w:"unhappy",  e:"☹️", s:"He is unhappy."}
+        ]
+      },
+      { id: 12, title: "Unit 12: At the lake", letter: "L", sentence: "I see {w}.",
+        coreWords: [
+          {w:"lake",  e:"🏞️", s:"I see a lake."},
+          {w:"leaf",  e:"🍃", s:"I see a leaf."},
+          {w:"lemon", e:"🍋", s:"I see a lemon."},
+          {w:"lion",  e:"🦁", s:"I see a lion."}
+        ],
+        bonusWords: [
+          {w:"lamp",     e:"💡", s:"I see a lamp."},
+          {w:"lock",     e:"🔒", s:"I see a lock."},
+          {w:"ladder",   e:"🪜", s:"It is a ladder."},
+          {w:"ladybug",  e:"🐞", s:"It is a ladybug."},
+          {w:"lollipop", e:"🍭", s:"I like lollipops."},
+          {w:"lobster",  e:"🦞", s:"It is a lobster."},
+          {w:"lizard",   e:"🦎", s:"It is a lizard."},
+          {w:"lunchbox", e:"🍱", s:"This is my lunchbox."}
+        ]
+      },
+      { id: 13, title: "Unit 13: In the school canteen", letter: "N", sentence: "She has {w}.",
+        coreWords: [
+          {w:"noodles", e:"🍜", s:"She has noodles."},
+          {w:"nut",     e:"🥜", s:"She has a nut."},
+          {w:"nose",    e:"👃", s:"This is my nose."},
+          {w:"nest",    e:"🪺", s:"I see a nest."}
+        ],
+        bonusWords: [
+          {w:"net",      e:"🥅", s:"It is a net."},
+          {w:"notebook", e:"📓", s:"She has a notebook."},
+          {w:"nail",     e:"💅", s:"This is a nail."},
+          {w:"necklace", e:"📿", s:"It is a necklace."},
+          {w:"needle",   e:"🪡", s:"It is a needle."},
+          {w:"nurse",    e:"👩‍⚕️", s:"She is a nurse."},
+          {w:"night",    e:"🌃", s:"It is night time."},
+          {w:"number",   e:"🔢", s:"It is a number."}
+        ]
+      },
+      { id: 14, title: "Unit 14: In the toy shop", letter: "T", sentence: "I have {w}.",
+        coreWords: [
+          {w:"teddy bear", e:"🧸", s:"I have a teddy bear."},
+          {w:"tiger",      e:"🐯", s:"I see a tiger."},
+          {w:"top",        e:"🪀", s:"I have a top."},
+          {w:"turtle",     e:"🐢", s:"I see a turtle."}
+        ],
+        bonusWords: [
+          {w:"train",      e:"🚂", s:"I have a train."},
+          {w:"tree",       e:"🌳", s:"I see a tree."},
+          {w:"table",      e:"🪑", s:"It is a table."},
+          {w:"tent",       e:"⛺", s:"It is a tent."},
+          {w:"tomato",     e:"🍅", s:"I eat a tomato."},
+          {w:"toothbrush", e:"🪥", s:"This is a toothbrush."},
+          {w:"trophy",     e:"🏆", s:"It is a gold trophy."},
+          {w:"truck",      e:"🚚", s:"It is a big truck."}
+        ]
+      },
+      { id: 15, title: "Unit 15: At the football match", letter: "F", sentence: "Look at {w}.",
+        coreWords: [
+          {w:"football", e:"⚽", s:"Look at the football."},
+          {w:"face",     e:"😊", s:"Look at my face."},
+          {w:"father",   e:"👨", s:"This is my father."},
+          {w:"fish",     e:"🐟", s:"Look at the fish."}
+        ],
+        bonusWords: [
+          {w:"flower",   e:"🌸", s:"Look at the flower."},
+          {w:"fox",      e:"🦊", s:"Look at the fox."},
+          {w:"fan",      e:"🪭", s:"It is a fan."},
+          {w:"feather",  e:"🪶", s:"It is a feather."},
+          {w:"fire",     e:"🔥", s:"Look at the fire."},
+          {w:"flag",     e:"🚩", s:"It is a red flag."},
+          {w:"frog",     e:"🐸", s:"It is a green frog."},
+          {w:"flamingo", e:"🦩", s:"It is a flamingo."}
+        ]
+      },
+      { id: 16, title: "Unit 16: At home", letter: "W", sentence: "This is {w}.",
+        coreWords: [
+          {w:"window",  e:"🪟", s:"This is a window."},
+          {w:"water",   e:"💧", s:"I drink water."},
+          {w:"washing", e:"🧺", s:"She is washing."}
+        ],
+        bonusWords: [
+          {w:"watch",      e:"⌚", s:"This is a watch."},
+          {w:"whale",      e:"🐋", s:"I see a whale."},
+          {w:"wolf",       e:"🐺", s:"I see a wolf."},
+          {w:"watermelon", e:"🍉", s:"I like watermelon."},
+          {w:"wheel",      e:"🛞", s:"It is a wheel."},
+          {w:"windmill",   e:"🌬️", s:"It is a windmill."},
+          {w:"worm",       e:"🪱", s:"It is a little worm."},
+          {w:"wizard",     e:"🧙", s:"He is a wizard."}
+        ]
+      }
     ];
 
-    const PART_NAMES = ["1. Nghe & Tìm", "2. Khác âm", "3. Nói câu", "4. Mê cung", "5. Ghép & Viết"];
+    const PART_NAMES = ["1. Nghe & Tìm", "2. Khác âm", "3. Nói câu", "4. Mê cung", "5. Viết & Ghép"];
+    const STORE_KEY_STARS = "gs1_stars";
+    const STORE_KEY_PROG = "gs1_progress_v3";
+    const STORE_KEY_MUTE = "gs1_sfx_muted";
 
     let currentUnitIndex = 0;
     let currentPart = 0;
+    let currentMode = "core"; // "core" | "bonus"
     let showCelebration = false;
-    let totalStars = Number(localStorage.getItem("gs1_stars") || 0);
-    let sfxMuted = localStorage.getItem("gs1_sfx_muted") === "1";
+    let totalStars = Number(localStorage.getItem(STORE_KEY_STARS) || 0);
+    let sfxMuted = localStorage.getItem(STORE_KEY_MUTE) === "1";
+    let allProgress = JSON.parse(localStorage.getItem(STORE_KEY_PROG) || "{}");
     let audioCtx = null;
     let speechTimer = null;
-
-    let unitProgress = {
-      stars: 0,
-      completed: [false, false, false, false, false]
-    };
+    let activeResizeHandler = null;
 
     const totalStarEl = document.getElementById("totalStarCount");
     const muteBtn = document.getElementById("muteBtn");
     const unitSelect = document.getElementById("unitSelect");
     const gameArea = document.getElementById("gameArea");
+    const modeBanner = document.getElementById("modeBanner");
+    const modeText = document.getElementById("modeText");
+    const switchModeBtn = document.getElementById("switchModeBtn");
 
     totalStarEl.textContent = totalStars;
+
+    function getUnitProg(unitId) {
+      if (!allProgress[unitId]) {
+        allProgress[unitId] = {
+          coreDone: [false, false, false, false, false],
+          bonusDone: [false, false, false, false, false],
+          unitStars: 0
+        };
+      }
+      return allProgress[unitId];
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORE_KEY_PROG, JSON.stringify(allProgress));
+      localStorage.setItem(STORE_KEY_STARS, String(totalStars));
+    }
+
+    function getActiveWords(u) {
+      if (currentMode === "bonus") {
+        return [...u.coreWords, ...u.bonusWords];
+      }
+      return u.coreWords;
+    }
+
+    function getWordSentence(item, u) {
+      return item.s || u.sentence.replace("{w}", item.w);
+    }
+
+    function getSafeDistractors(unit, count) {
+      const targetChar = unit.letter.toLowerCase();
+      const pool = UNITS
+        .filter(u => u.id !== unit.id)
+        .flatMap(u => [...u.coreWords, ...u.bonusWords])
+        .filter(w => w.w[0].toLowerCase() !== targetChar);
+      return shuffle(pool).slice(0, count);
+    }
 
     function updateMuteUI() {
       muteBtn.textContent = sfxMuted ? "🔇 SFX" : "🔊 SFX";
@@ -455,7 +808,7 @@
 
     muteBtn.onclick = () => {
       sfxMuted = !sfxMuted;
-      localStorage.setItem("gs1_sfx_muted", sfxMuted ? "1" : "0");
+      localStorage.setItem(STORE_KEY_MUTE, sfxMuted ? "1" : "0");
       updateMuteUI();
       if (!sfxMuted) playSfx("correct");
     };
@@ -507,18 +860,39 @@
       if (speechTimer) clearTimeout(speechTimer);
       window.speechSynthesis.cancel();
       speechTimer = setTimeout(() => {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = rate;
-        window.speechSynthesis.speak(utter);
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US";
+          utter.rate = rate;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
       }, delayMs);
     }
 
     function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
-    function getDistractors(letter, count) {
-      const pool = UNITS.filter(u => u.letter !== letter).flatMap(u => u.words);
-      return shuffle(pool).slice(0, count);
+    function sampleRounds(list, count) {
+      const out = [];
+      while (out.length < count) {
+        out.push(...shuffle(list));
+      }
+      return out.slice(0, count);
+    }
+
+    function buildNonRepeatingPathWords(pool, length) {
+      const out = [];
+      let bag = shuffle(pool);
+      for (let i = 0; i < length; i++) {
+        if (bag.length === 0) bag = shuffle(pool);
+        let pickIdx = bag.findIndex(item => item.w !== out[out.length - 1]?.w);
+        if (pickIdx === -1) {
+          bag = shuffle(pool);
+          pickIdx = bag.findIndex(item => item.w !== out[out.length - 1]?.w);
+          if (pickIdx === -1) pickIdx = 0;
+        }
+        out.push(bag.splice(pickIdx, 1)[0]);
+      }
+      return out;
     }
 
     function highlightLetter(word, letter) {
@@ -527,23 +901,56 @@
         : word;
     }
 
-    function awardUnitStar(partIndex, n = 1) {
-      unitProgress.stars += n;
-      totalStars += n;
-      totalStarEl.textContent = totalStars;
-      localStorage.setItem("gs1_stars", String(totalStars));
-      unitProgress.completed[partIndex] = true;
-      updateStepper();
+    function markPartComplete(partIndex) {
+      const u = UNITS[currentUnitIndex];
+      const prog = getUnitProg(u.id);
+      const arr = currentMode === "bonus" ? prog.bonusDone : prog.coreDone;
+      let earned = 0;
+      if (!arr[partIndex]) {
+        arr[partIndex] = true;
+        earned = 1;
+        prog.unitStars += 1;
+        totalStars += 1;
+        totalStarEl.textContent = totalStars;
+      }
+      saveProgress();
+      updateUIState();
+      return earned;
     }
 
-    function updateStepper() {
+    function updateUIState() {
+      const u = UNITS[currentUnitIndex];
+      const prog = getUnitProg(u.id);
+      const doneArr = currentMode === "bonus" ? prog.bonusDone : prog.coreDone;
+      const totalBonusCount = u.coreWords.length + u.bonusWords.length;
+
+      modeBanner.classList.toggle("bonus", currentMode === "bonus");
+      switchModeBtn.style.display = "inline-block";
+
+      if (currentMode === "bonus") {
+        modeText.textContent = `🌟 Chế độ Mở rộng (${totalBonusCount} từ): ${u.coreWords.length} SGK + ${u.bonusWords.length} từ mới`;
+        switchModeBtn.textContent = "📘 Về chế độ Chính";
+      } else {
+        modeText.textContent = `📘 Chế độ Chính: ${u.coreWords.length} từ cốt lõi SGK`;
+        switchModeBtn.textContent = `🌟 Mở rộng (+${u.bonusWords.length} từ)`;
+      }
+
       document.querySelectorAll(".step-btn").forEach((btn, idx) => {
-        btn.classList.toggle("active", !showCelebration && idx === currentPart);
-        btn.classList.toggle("done", unitProgress.completed[idx]);
+        btn.classList.toggle("active", !showCelebration && currentMode === "core" && idx === currentPart);
+        btn.classList.toggle("bonus-active", !showCelebration && currentMode === "bonus" && idx === currentPart);
+        btn.classList.toggle("done", doneArr[idx]);
       });
     }
 
+    function clearResizeListener() {
+      if (activeResizeHandler) {
+        window.removeEventListener("resize", activeResizeHandler);
+        activeResizeHandler = null;
+      }
+    }
+
     function goToNextPart() {
+      clearResizeListener();
       if (currentPart < 4) {
         currentPart++;
         render();
@@ -555,22 +962,29 @@
     }
 
     function nextButtonHtml(label = "Next ▶", disabled = true) {
-      return `<div class="footer-actions"><button class="btn btn-primary" id="nextPartBtn" type="button" ${disabled ? "disabled" : ""}>${label}</button></div>`;
+      const cls = currentMode === "bonus" ? "btn-bonus" : "btn-primary";
+      return `<div class="footer-actions"><button class="btn ${cls}" id="nextPartBtn" type="button" ${disabled ? "disabled" : ""}>${label}</button></div>`;
     }
 
-    /* Part 1: Listen & Spy (4 lượt nghe-trước-rồi-chạm) */
+    /* Part 1: Listen & Spy */
     function renderPart1() {
       const u = UNITS[currentUnitIndex];
-      const targets = shuffle(u.words).slice(0, 4);
-      const gridItems = shuffle([...targets, ...getDistractors(u.letter, 8)]);
+      const pool = getActiveWords(u);
+      const targetCount = currentMode === "bonus" ? Math.min(6, pool.length) : Math.min(4, Math.max(3, pool.length));
+      const targets = sampleRounds(pool, targetCount);
+      const gridSize = 12;
+      const poolSlice = shuffle(pool).slice(0, Math.min(pool.length, 6));
+      const mergedTargets = [...new Map([...targets, ...poolSlice].map(item => [item.w, item])).values()].slice(0, gridSize);
+      const gridItems = shuffle([...mergedTargets, ...getSafeDistractors(u, Math.max(0, gridSize - mergedTargets.length))]).slice(0, gridSize);
+
       let round = 0;
       let hideWords = false;
 
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <div class="prompt-meta">
-            <span class="pill" id="rPill">Lượt 1/4</span>
-            <span id="pText">Nghe từ rồi chạm đúng hình!</span>
+            <span class="pill ${currentMode === "bonus" ? "bonus" : ""}" id="rPill">Lượt 1/${targets.length}</span>
+            <span>Nghe từ rồi chạm đúng hình!</span>
           </div>
           <div style="display:flex;gap:6px;">
             <button class="speak-btn" id="listenBtn" type="button">🔊 Nghe</button>
@@ -579,7 +993,7 @@
         </div>
         <div class="spy-grid" id="spyGrid"></div>
         <div class="message" id="msg"></div>
-        ${nextButtonHtml(currentPart < 4 ? "Next sang Phần 2 ▶" : "Hoàn tất Unit ▶", true)}
+        ${nextButtonHtml("Next sang Phần 2 ▶", true)}
       `;
 
       const rPill = document.getElementById("rPill");
@@ -590,8 +1004,8 @@
       const nextBtn = document.getElementById("nextPartBtn");
 
       function cueRound() {
-        if (round >= 4) return;
-        rPill.textContent = `Lượt ${round + 1}/4`;
+        if (round >= targets.length) return;
+        rPill.textContent = `Lượt ${round + 1}/${targets.length}`;
         speak(targets[round].w, 120, hideWords ? 0.8 : 0.92);
       }
 
@@ -607,20 +1021,20 @@
         cell.className = "spy-cell";
         cell.innerHTML = `<span class="emoji">${item.e}</span><span class="label">${item.w}</span>`;
         cell.onclick = () => {
-          if (round >= 4) return;
+          if (round >= targets.length) return;
           const target = targets[round];
           if (item.w === target.w) {
             cell.classList.add("found");
             round++;
-            if (round === 4) {
+            if (round === targets.length) {
               playSfx("win");
-              awardUnitStar(0, 1);
-              msg.textContent = "🎉 Xong 4 lượt Nghe & Tìm! (+1 ⭐ cho Unit)";
+              const earned = markPartComplete(0);
+              msg.textContent = earned ? "🎉 Hoàn thành Nghe & Tìm! (+1 ⭐)" : "🎉 Hoàn thành lượt ôn Nghe & Tìm!";
               nextBtn.disabled = false;
-              speak(target.w, 350);
+              speak(target.w, 300);
             } else {
               playSfx("correct");
-              msg.textContent = `Đúng rồi! Sang lượt ${round + 1}/4...`;
+              msg.textContent = `Đúng rồi! Sang lượt ${round + 1}/${targets.length}...`;
               setTimeout(cueRound, 650);
             }
           } else {
@@ -638,13 +1052,15 @@
       cueRound();
     }
 
-    /* Part 2: Odd One Out (4 câu + đọc cụm mẫu câu) */
+    /* Part 2: Odd One Out */
     function renderPart2() {
       const u = UNITS[currentUnitIndex];
-      const rounds = Array.from({ length: 4 }, () => {
-        const same = shuffle(u.words).slice(0, 3);
-        const odd = getDistractors(u.letter, 1)[0];
-        return { cards: shuffle([...same, odd]), odd };
+      const pool = getActiveWords(u);
+      const totalQ = currentMode === "bonus" ? 6 : 4;
+      const rounds = Array.from({ length: totalQ }, () => {
+        const same = sampleRounds(pool, 3);
+        const odd = getSafeDistractors(u, 1)[0];
+        return { cards: shuffle([...same, odd]), odd, targetPhrase: getWordSentence(same[0], u) };
       });
       let q = 0;
       let blindMode = false;
@@ -652,7 +1068,7 @@
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <div class="prompt-meta">
-            <span class="pill" id="qPill">Câu 1/4</span>
+            <span class="pill ${currentMode === "bonus" ? "bonus" : ""}" id="qPill">Câu 1/${totalQ}</span>
             <span>Chọn từ khác âm đầu <b>${u.letter}</b></span>
           </div>
           <div style="display:flex;gap:6px;">
@@ -662,8 +1078,8 @@
         </div>
         <div class="odd-grid" id="oddGrid"></div>
         <div class="phrase-strip">
-          <span id="phraseText">${u.sentence.replace("{w}", "___")}</span>
-          <button class="speak-btn" id="readPhraseBtn" type="button">🔊 Cụm câu</button>
+          <span id="phraseText">...</span>
+          <button class="speak-btn" id="readPhraseBtn" type="button">🔊 Nghe câu</button>
         </div>
         <div class="message" id="msg"></div>
         ${nextButtonHtml("Next sang Phần 3 ▶", true)}
@@ -683,12 +1099,13 @@
 
       function drawRound() {
         const r = rounds[q];
-        qPill.textContent = `Câu ${q + 1}/4`;
+        qPill.textContent = `Câu ${q + 1}/${totalQ}`;
         grid.innerHTML = "";
+        phraseText.textContent = "Chọn từ khác âm để hiện câu mẫu...";
         let solved = false;
 
         document.getElementById("readAllBtn").onclick = () => speak(r.cards.map(c => c.w).join(", "));
-        document.getElementById("readPhraseBtn").onclick = () => speak(u.sentence.replace("{w}", r.odd.w));
+        document.getElementById("readPhraseBtn").onclick = () => speak(r.targetPhrase);
 
         r.cards.forEach(item => {
           const card = document.createElement("div");
@@ -701,27 +1118,26 @@
               card.classList.add("correct");
               card.classList.remove("blind");
               [...grid.children].forEach(c => { if (c !== card) c.classList.add("faded"); });
-              const full = u.sentence.replace("{w}", item.w);
-              phraseText.textContent = full;
+              phraseText.textContent = r.targetPhrase;
               q++;
-              if (q === 4) {
+              if (q === totalQ) {
                 playSfx("win");
-                awardUnitStar(1, 1);
-                msg.textContent = "🎉 Xong 4 câu Đọc & Khác âm! (+1 ⭐ cho Unit)";
+                const earned = markPartComplete(1);
+                msg.textContent = earned ? "🎉 Hoàn thành Khác âm! (+1 ⭐)" : "🎉 Hoàn thành lượt ôn Khác âm!";
                 nextBtn.disabled = false;
-                speak(full, 350);
+                speak(r.targetPhrase, 300);
               } else {
                 playSfx("correct");
-                msg.textContent = `Giỏi lắm! Đọc cả cụm: "${full}"`;
-                speak(full, 220);
-                setTimeout(drawRound, 1250);
+                msg.textContent = `Giỏi lắm! Nghe câu: "${r.targetPhrase}"`;
+                speak(r.targetPhrase, 200);
+                setTimeout(drawRound, 1300);
               }
             } else {
               playSfx("wrong");
               card.classList.add("shake");
               setTimeout(() => card.classList.remove("shake"), 300);
-              msg.textContent = `Thử lại nhé! "${item.w}"`;
-              speak(item.w, 220);
+              msg.textContent = `Thử lại nhé! "${item.w}" bắt đầu bằng âm ${u.letter}.`;
+              speak(item.w, 200);
             }
           };
           grid.appendChild(card);
@@ -732,24 +1148,26 @@
       drawRound();
     }
 
-    /* Part 3: Roll & Say (4 lượt đọc to + Nghe chậm) */
+    /* Part 3: Roll & Say */
     function renderPart3() {
       const u = UNITS[currentUnitIndex];
+      const pool = getActiveWords(u);
       let spokenCount = 0;
-      let currentSentence = u.sentence.replace("{w}", u.words[0].w);
+      const targetCount = currentMode === "bonus" ? 6 : 4;
+      let currentSentence = getWordSentence(pool[0], u);
 
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <div class="prompt-meta">
-            <span class="pill" id="sPill">Lượt 0/4</span>
+            <span class="pill ${currentMode === "bonus" ? "bonus" : ""}" id="sPill">Lượt 0/${targetCount}</span>
             <span>Tung xúc xắc → nghe mẫu → bé đọc to!</span>
           </div>
         </div>
         <div class="roll-area">
           <div class="dice" id="dice">🎲</div>
-          <button class="btn btn-primary" id="rollBtn" type="button">Tung xúc xắc</button>
+          <button class="btn ${currentMode === "bonus" ? "btn-bonus" : "btn-primary"}" id="rollBtn" type="button">Tung xúc xắc</button>
           <div class="sentence-box">
-            <span id="sentenceText">${u.sentence.replace("{w}", "______")}</span>
+            <span id="sentenceText">Bấm Tung xúc xắc để hiện câu</span>
             <button class="speak-btn" id="sayNormal" type="button">🔊</button>
             <button class="speak-btn slow" id="saySlow" type="button">🐢 Chậm</button>
           </div>
@@ -768,7 +1186,7 @@
       const nextBtn = document.getElementById("nextPartBtn");
 
       const chipsEl = document.getElementById("chips");
-      u.words.forEach((item, idx) => {
+      pool.forEach((item, idx) => {
         const chip = document.createElement("div");
         chip.className = "chip";
         chip.id = `chip-${idx}`;
@@ -782,16 +1200,16 @@
         void dice.offsetWidth;
         dice.classList.add("rolling");
         setTimeout(() => {
-          const idx = Math.floor(Math.random() * 6);
-          const item = u.words[idx];
+          const idx = Math.floor(Math.random() * pool.length);
+          const item = pool[idx];
           dice.textContent = idx + 1;
           document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
           document.getElementById(`chip-${idx}`).classList.add("active");
-          currentSentence = u.sentence.replace("{w}", item.w);
+          currentSentence = getWordSentence(item, u);
           sentenceText.textContent = currentSentence;
           saidBtn.disabled = false;
           playSfx("correct");
-          speak(currentSentence, 220, 0.92);
+          speak(currentSentence, 200, 0.92);
         }, 420);
       }
 
@@ -803,44 +1221,45 @@
       saidBtn.onclick = () => {
         spokenCount++;
         saidBtn.disabled = true;
-        sPill.textContent = `Lượt ${Math.min(spokenCount, 4)}/4`;
-        if (spokenCount >= 4) {
+        sPill.textContent = `Lượt ${Math.min(spokenCount, targetCount)}/${targetCount}`;
+        if (spokenCount >= targetCount) {
           playSfx("win");
-          awardUnitStar(2, 1);
-          msg.textContent = "🎉 Đủ 4 lượt Nói câu! (+1 ⭐ cho Unit)";
+          const earned = markPartComplete(2);
+          msg.textContent = earned ? "🎉 Hoàn thành Nói câu! (+1 ⭐)" : "🎉 Hoàn thành lượt ôn Nói câu!";
           nextBtn.disabled = false;
         } else {
           playSfx("correct");
-          msg.textContent = `Tốt lắm! Còn ${4 - spokenCount} lượt nữa.`;
+          msg.textContent = `Tốt lắm! Còn ${targetCount - spokenCount} lượt nữa.`;
         }
       };
 
       nextBtn.onclick = goToNextPart;
     }
 
-    /* Part 4: Word Maze (4 bước/lượt về đích với cụm từ) */
+    /* Part 4: Word Maze (Chỉ kết thúc khi 🐻 chạm đúng ô đích 🏁 15) */
     function renderPart4() {
       const u = UNITS[currentUnitIndex];
+      const pool = getActiveWords(u);
       const paths = [
         [0, 1, 5, 6, 10, 11, 15],
         [0, 4, 5, 9, 13, 14, 15]
       ];
       const path = paths[Math.floor(Math.random() * paths.length)];
+      const goalSteps = path.length - 1;
       const pathSet = new Set(path);
-      const safeWords = shuffle(u.words);
-      const trapWords = getDistractors(u.letter, 16);
+      const safeWords = buildNonRepeatingPathWords(pool, path.length);
+      const trapWords = getSafeDistractors(u, 16);
       const cellsData = Array.from({ length: 16 }, (_, i) =>
-        pathSet.has(i) ? safeWords[path.indexOf(i) % safeWords.length] : trapWords[i % trapWords.length]
+        pathSet.has(i) ? safeWords[path.indexOf(i)] : trapWords[i % trapWords.length]
       );
 
       let step = 0;
-      let validMoves = 0;
 
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <div class="prompt-meta">
-            <span class="pill" id="mPill">Bước 0/4</span>
-            <span>Đi từ 🐻 đến 🏁 qua các từ âm <b>${u.letter}</b>!</span>
+            <span class="pill ${currentMode === "bonus" ? "bonus" : ""}" id="mPill">Bước 0/${goalSteps}</span>
+            <span>Dẫn 🐻 từ ô đầu tới đích 🏁 qua các từ âm <b>${u.letter}</b>!</span>
           </div>
         </div>
         <div class="maze-grid" id="mazeGrid"></div>
@@ -866,30 +1285,29 @@
           cell.innerHTML = `<span class="emoji">${badge}${item.e}</span><span>${item.w}</span>`;
 
           cell.onclick = () => {
-            if (step >= path.length - 1) return;
+            if (step >= goalSteps) return;
             const nextIdx = path[step + 1];
             if (idx === nextIdx) {
               step++;
-              validMoves++;
-              mPill.textContent = `Bước ${Math.min(validMoves, 4)}/4`;
+              mPill.textContent = `Bước ${step}/${goalSteps}`;
               draw();
-              const phrase = u.sentence.replace("{w}", item.w);
-              if (validMoves >= 4 || step === path.length - 1) {
+              const phrase = getWordSentence(item, u);
+              if (step >= goalSteps) {
                 playSfx("win");
-                awardUnitStar(3, 1);
-                msg.textContent = `🎉 Hoàn thành Mê cung! "${phrase}" (+1 ⭐)`;
+                const earned = markPartComplete(3);
+                msg.textContent = earned ? `🎉 Tới đích 🏁 rồi! "${phrase}" (+1 ⭐)` : `🎉 Tới đích 🏁 rồi! "${phrase}"`;
                 nextBtn.disabled = false;
-                speak(phrase, 320);
+                speak(phrase, 300);
               } else {
                 playSfx("correct");
-                msg.textContent = `Đúng đường: "${phrase}"`;
-                speak(phrase, 220);
+                msg.textContent = `Đúng đường: "${phrase}" (Còn ${goalSteps - step} bước tới 🏁)`;
+                speak(phrase, 200);
               }
             } else if (!visited) {
               playSfx("wrong");
               cell.classList.add("wrong", "shake");
               setTimeout(() => cell.classList.remove("wrong", "shake"), 350);
-              msg.textContent = `Chọn ô liền kề âm ${u.letter} nhé!`;
+              msg.textContent = `Chọn ô liền kề tiếp theo trên đường tới 🏁 nhé!`;
             }
           };
           grid.appendChild(cell);
@@ -900,26 +1318,34 @@
       draw();
     }
 
-/* Part 5: Build & Trace (4 từ ghép chữ + bảng vẽ canvas không chữ mờ) */
+    /* Part 5: Trace & Build */
     function renderPart5() {
       const u = UNITS[currentUnitIndex];
-      const wordList = shuffle(u.words).slice(0, 4).map(x => ({ ...x, w: x.w.replace(/\s+/g, "") }));
+      const pool = getActiveWords(u);
+      const wordCount = currentMode === "bonus" ? Math.min(6, pool.length) : Math.min(4, pool.length);
+      const wordList = sampleRounds(pool, wordCount);
       let idx = 0;
+      let showGuide = false;
 
       gameArea.innerHTML = `
         <div class="prompt-bar">
           <div class="prompt-meta">
-            <span class="pill" id="wPill">Từ 1/4</span>
-            <span>Nghe từ, tự viết ở Bước 1 rồi ghép chữ ở Bước 2!</span>
+            <span class="pill ${currentMode === "bonus" ? "bonus" : ""}" id="wPill">Từ 1/${wordList.length}</span>
+            <span>Viết nháp ở Bước 1 rồi ghép chữ ở Bước 2!</span>
           </div>
           <button class="speak-btn" id="wSpeak" type="button">🔊 Nghe từ</button>
         </div>
-        <div class="trace-box" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:14px;padding-bottom:14px;border-bottom:2px dashed #e2e8f0;">
-          <div id="traceTitle" style="font-weight:800;color:var(--primary);">✍️ Bước 1: Tự viết trên bảng vẽ từ đang học: <b>${wordList[0].w}</b></div>
+        <div class="trace-box">
+          <div id="traceTitle" style="font-weight:800;color:var(--primary);">✍️ Bước 1: Tự viết trên bảng vẽ</div>
           <div class="canvas-wrap">
+            <div class="trace-guide hidden" id="traceGuide"></div>
             <canvas id="traceCanvas"></canvas>
           </div>
-          <button class="btn btn-soft" id="clearCanvasBtn" type="button">Xóa nét vẽ</button>
+          <div class="canvas-actions">
+            <button class="btn btn-soft" id="toggleGuideBtn" type="button">💡 Gợi ý chữ mờ</button>
+            <button class="btn btn-soft" id="clearCanvasBtn" type="button">Xóa nét vẽ</button>
+            <span id="drawStatus" style="font-size:0.85rem;font-weight:700;color:var(--muted);">Chưa viết nháp</span>
+          </div>
         </div>
         <div class="build-stage">
           <div style="font-weight:800;color:var(--primary);margin-bottom:8px;">🧩 Bước 2: Ghép chữ cái hoàn chỉnh</div>
@@ -928,7 +1354,7 @@
           <div class="letter-bank" id="bank"></div>
           <div class="message" id="msg"></div>
         </div>
-        ${nextButtonHtml("Hoàn tất Unit & Chúc mừng 🎉", true)}
+        ${nextButtonHtml(currentMode === "bonus" ? "Hoàn tất Bonus 🎉" : "Hoàn tất Unit & Chúc mừng 🎉", true)}
       `;
 
       const wPill = document.getElementById("wPill");
@@ -938,79 +1364,131 @@
       const bankEl = document.getElementById("bank");
       const msg = document.getElementById("msg");
       const nextBtn = document.getElementById("nextPartBtn");
+      const traceTitle = document.getElementById("traceTitle");
+      const traceGuide = document.getElementById("traceGuide");
+      const toggleGuideBtn = document.getElementById("toggleGuideBtn");
+      const drawStatus = document.getElementById("drawStatus");
 
-      // Canvas drawing
       const canvas = document.getElementById("traceCanvas");
       const ctx = canvas.getContext("2d");
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width;
-        canvas.height = rect.height;
-        ctx.lineWidth = 8;
+
+      function initCanvasStyle() {
+        ctx.lineWidth = 7;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.strokeStyle = "#2563eb";
       }
+
+      function resizeCanvasKeepDrawing() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        initCanvasStyle();
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = snapshot;
+        }
+      }
+
       function clearTraceCanvas() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawStatus.textContent = "Chưa viết nháp";
+        drawStatus.style.color = "var(--muted)";
       }
-      resizeCanvas();
+
+      resizeCanvasKeepDrawing();
+      activeResizeHandler = resizeCanvasKeepDrawing;
+      window.addEventListener("resize", activeResizeHandler);
+
       let drawing = false;
       const getPos = (e) => {
         const r = canvas.getBoundingClientRect();
-        const t = e.touches ? e.touches[0] : e;
-        return { x: t.clientX - r.left, y: t.clientY - r.top };
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
       };
-      canvas.onpointerdown = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-      canvas.onpointermove = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      canvas.onpointerdown = (e) => {
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        drawStatus.textContent = "✓ Đã viết nháp";
+        drawStatus.style.color = "var(--success)";
+      };
+      canvas.onpointermove = (e) => {
+        if (!drawing) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
       window.addEventListener("pointerup", () => { drawing = false; });
+
       document.getElementById("clearCanvasBtn").onclick = clearTraceCanvas;
+      toggleGuideBtn.onclick = () => {
+        showGuide = !showGuide;
+        traceGuide.classList.toggle("hidden", !showGuide);
+        toggleGuideBtn.textContent = showGuide ? "🙈 Ẩn gợi ý" : "💡 Gợi ý chữ mờ";
+      };
 
       function loadWord() {
         const item = wordList[idx];
-        const letters = item.w.split("");
+        const rawChars = item.w.split("");
+        const lettersOnly = rawChars.filter(c => c !== " ");
         let typed = [];
 
-        wPill.textContent = `Từ ${idx + 1}/4`;
+        wPill.textContent = `Từ ${idx + 1}/${wordList.length}`;
         wEmoji.textContent = item.e;
-        wHint.textContent = `${letters[0]} ${"_ ".repeat(Math.max(0, letters.length - 1))}`;
-        document.getElementById("wSpeak").onclick = () => speak(item.w, 0, 0.88);
-
-        const traceTitle = document.getElementById("traceTitle");
-        if (traceTitle) traceTitle.innerHTML = `✍️ Bước 1: Tự viết trên bảng vẽ từ đang học: <b>${item.w}</b>`;
+        wHint.textContent = rawChars.map((c, i) => (c === " " ? "  " : (i === 0 ? c : "_"))).join(" ");
+        traceTitle.innerHTML = `✍️ Bước 1: Tập viết từ đang học: <b>${item.w}</b>`;
+        traceGuide.textContent = item.w;
+        showGuide = false;
+        traceGuide.classList.add("hidden");
+        toggleGuideBtn.textContent = "💡 Gợi ý chữ mờ";
         clearTraceCanvas();
 
-        function renderSlotsAndBank() {
+        document.getElementById("wSpeak").onclick = () => speak(item.w, 0, 0.85);
+
+        function renderSlots() {
           slotsEl.innerHTML = "";
-          letters.forEach((_, i) => {
-            const s = document.createElement("div");
-            s.className = "slot" + (typed[i] ? " filled" : "");
-            s.textContent = typed[i] || "";
-            slotsEl.appendChild(s);
+          let li = 0;
+          rawChars.forEach(ch => {
+            if (ch === " ") {
+              const sp = document.createElement("div");
+              sp.className = "slot-space";
+              slotsEl.appendChild(sp);
+            } else {
+              const s = document.createElement("div");
+              s.className = "slot" + (typed[li] ? " filled" : "");
+              s.textContent = typed[li] || "";
+              slotsEl.appendChild(s);
+              li++;
+            }
           });
         }
 
-        const pool = shuffle([...letters, ...shuffle("abcdefghijklmnopqrstuvwxyz".split("")).slice(0, 2)]);
+        const extraLetters = shuffle("abcdefghijklmnopqrstuvwxyz".split("")).slice(0, 2);
+        const bankPool = shuffle([...lettersOnly, ...extraLetters]);
         bankEl.innerHTML = "";
-        pool.forEach(ch => {
+        bankPool.forEach(ch => {
           const btn = document.createElement("button");
           btn.className = "letter-tile";
           btn.type = "button";
           btn.textContent = ch;
           btn.onclick = () => {
-            const expected = letters[typed.length];
+            const expected = lettersOnly[typed.length];
             if (ch.toLowerCase() === expected.toLowerCase()) {
               typed.push(ch);
               btn.disabled = true;
-              renderSlotsAndBank();
+              renderSlots();
               playSfx("correct");
-              if (typed.length === letters.length) {
+              if (typed.length === lettersOnly.length) {
                 idx++;
-                speak(item.w, 120, 0.9);
-                if (idx === 4) {
+                speak(item.w, 120, 0.88);
+                if (idx === wordList.length) {
                   playSfx("win");
-                  awardUnitStar(4, 1);
-                  msg.textContent = "🎉 Xong 4 từ Ghép chữ! (+1 ⭐ cho Unit)";
+                  const earned = markPartComplete(4);
+                  msg.textContent = earned ? "🎉 Hoàn thành Viết & Ghép! (+1 ⭐)" : "🎉 Hoàn thành lượt ôn Viết & Ghép!";
                   nextBtn.disabled = false;
                 } else {
                   msg.textContent = `Tuyệt vời! "${item.w}"`;
@@ -1027,46 +1505,69 @@
           bankEl.appendChild(btn);
         });
 
-        renderSlotsAndBank();
+        renderSlots();
       }
 
       nextBtn.onclick = goToNextPart;
       loadWord();
     }
+
     /* Celebration screen */
     function renderCelebration() {
       const u = UNITS[currentUnitIndex];
+      const prog = getUnitProg(u.id);
       const hasNextUnit = currentUnitIndex < UNITS.length - 1;
-      updateStepper();
+      const doneArr = currentMode === "bonus" ? prog.bonusDone : prog.coreDone;
+      updateUIState();
 
       gameArea.innerHTML = `
         <div class="celebration">
-          <div class="trophy">🏆</div>
-          <h2 style="margin:6px 0;color:var(--primary);">Chúc mừng bé hoàn thành ${u.title}!</h2>
-          <div class="unit-stars">⭐ +${unitProgress.stars} sao (Unit này)</div>
+          <div class="trophy">${currentMode === "bonus" ? "🌟" : "🏆"}</div>
+          <h2 style="margin:6px 0;color:var(--primary);">
+            ${currentMode === "bonus" ? `Hoàn thành Mở rộng ${u.title}!` : `Chúc mừng hoàn thành ${u.title}!`}
+          </h2>
+          <div class="unit-stars">⭐ Tổng sao Unit này: ${prog.unitStars}</div>
           <div class="parts-summary">
-            ${PART_NAMES.map((name, i) => `<span class="summary-chip">${unitProgress.completed[i] ? "✓" : "•"} ${name}</span>`).join("")}
+            ${PART_NAMES.map((name, i) => `<span class="summary-chip">${doneArr[i] ? "✓" : "•"} ${name}</span>`).join("")}
           </div>
           <div class="footer-actions">
+            ${currentMode === "core"
+              ? `<button class="btn btn-bonus" id="startBonusBtn" type="button">🌟 Mở rộng từ vựng (${u.bonusWords.length} từ mới)</button>`
+              : ""
+            }
             ${hasNextUnit
               ? `<button class="btn btn-success" id="nextUnitBtn" type="button">Qua Unit tiếp theo ▶</button>`
               : `<span style="font-weight:800;color:var(--success);">Bé đã hoàn thành đủ 16 Unit!</span>`
             }
-            <button class="btn btn-soft" id="reviewUnitBtn" type="button">Ôn lại Unit này</button>
+            <button class="btn btn-soft" id="reviewUnitBtn" type="button">Ôn lại chế độ này</button>
           </div>
         </div>
       `;
 
+      const startBonusBtn = document.getElementById("startBonusBtn");
+      if (startBonusBtn) {
+        startBonusBtn.onclick = () => {
+          currentMode = "bonus";
+          currentPart = 0;
+          showCelebration = false;
+          render();
+        };
+      }
       const nextUnitBtn = document.getElementById("nextUnitBtn");
       if (nextUnitBtn) {
         nextUnitBtn.onclick = () => startUnit(currentUnitIndex + 1);
       }
-      document.getElementById("reviewUnitBtn").onclick = () => startUnit(currentUnitIndex);
+      document.getElementById("reviewUnitBtn").onclick = () => {
+        currentPart = 0;
+        showCelebration = false;
+        render();
+      };
     }
 
     function render() {
+      clearResizeListener();
       if (showCelebration) { renderCelebration(); return; }
-      updateStepper();
+      updateUIState();
       if (currentPart === 0) renderPart1();
       else if (currentPart === 1) renderPart2();
       else if (currentPart === 2) renderPart3();
@@ -1077,9 +1578,9 @@
     function startUnit(idx) {
       currentUnitIndex = idx;
       unitSelect.value = String(idx);
+      currentMode = "core";
       currentPart = 0;
       showCelebration = false;
-      unitProgress = { stars: 0, completed: [false, false, false, false, false] };
       render();
     }
 
@@ -1091,6 +1592,13 @@
     });
 
     unitSelect.onchange = (e) => startUnit(Number(e.target.value));
+
+    switchModeBtn.onclick = () => {
+      currentMode = currentMode === "core" ? "bonus" : "core";
+      currentPart = 0;
+      showCelebration = false;
+      render();
+    };
 
     document.querySelectorAll(".step-btn").forEach(btn => {
       btn.onclick = () => {
@@ -1118,11 +1626,17 @@
     cancelResetStarsBtn.onclick = () => confirmResetBox.classList.remove("open");
     confirmResetStarsBtn.onclick = () => {
       totalStars = 0;
-      localStorage.removeItem("gs1_stars");
+      allProgress = {};
+      localStorage.removeItem(STORE_KEY_STARS);
+      localStorage.removeItem(STORE_KEY_PROG);
       totalStarEl.textContent = "0";
+      currentMode = "core";
+      currentPart = 0;
+      showCelebration = false;
       confirmResetBox.classList.remove("open");
       parentPanel.classList.remove("open");
       playSfx("correct");
+      render();
     };
 
     render();
